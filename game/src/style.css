@@ -1,0 +1,96 @@
+/* GREYMAW v6b — "TWO LIGHTS, TWO HUNTS".
+   style.css — one job: the HUD skin. ONE material (gold plaque on dark
+   parchment, wood-grain gradient), ONE hand-drawn serif face, ONE accent
+   (gold #D4A017, the fire's own colour). Panels are objects in the world,
+   never floating boxes: thick gold borders, soft shadows, carved corners. */
+html, body { margin: 0; padding: 0; background: #070a14; overflow: hidden; }
+#game { position: relative; width: 1280px; height: 800px; }
+#game canvas { display: block; }
+#hud { position: absolute; inset: 0; pointer-events: none;
+  font-family: Georgia, 'Times New Roman', serif; color: #f2e3b3; }
+.plaque {
+  position: absolute;
+  background: linear-gradient(160deg, rgba(46,32,16,0.92), rgba(20,14,8,0.94));
+  border: 3px solid #d4a017;
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.7), inset 0 0 24px rgba(212,160,23,0.12);
+  padding: 10px 14px;
+}
+.tl { top: 14px; left: 14px; width: 360px; }
+.tr { top: 14px; right: 14px; width: 300px; }
+.dayline { font-size: 15px; font-weight: bold; letter-spacing: 1px; color: #ffd76a; margin-bottom: 6px; }
+.vital { display: flex; align-items: center; gap: 7px; margin: 4px 0; font-size: 14px; }
+.vicon { color: #ff8c5a; width: 16px; text-align: center; }
+.vname { width: 74px; letter-spacing: 1px; font-weight: bold; }
+.vbar { flex: 1; height: 11px; background: #241a10; border: 1px solid #8a6a20; border-radius: 6px; overflow: hidden; }
+.vfill { display: block; height: 100%; background: linear-gradient(90deg, #d4a017, #ffcf5e); }
+.vnum { width: 26px; text-align: right; font-weight: bold; color: #ffe9a8; }
+.vrate { width: 52px; text-align: right; font-size: 11px; color: #c9a86a; }
+.tier { margin-top: 7px; padding-top: 6px; border-top: 1px solid rgba(212,160,23,0.45);
+  font-size: 12px; letter-spacing: 0.4px; color: #e8c96a; }
+.bosstitle { font-size: 14px; font-weight: bold; letter-spacing: 1px; color: #ffd76a; margin-bottom: 6px; }
+.bossstep { display: flex; gap: 8px; align-items: center; font-size: 14px; margin: 4px 0; color: #d8c090; }
+.bossstep.active { color: #ffe9a8; font-weight: bold; }
+.stepnum { width: 20px; height: 20px; line-height: 20px; text-align: center;
+  background: #d4a017; color: #241a10; border-radius: 50%; font-size: 12px; font-weight: bold; }
+.headline {
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+  width: 480px; text-align: center;
+  font-size: 20px; font-weight: bold; letter-spacing: 1.5px; color: #ffe9a8;
+  text-shadow: 0 2px 0 #4a2c00, 0 0 18px rgba(255,170,40,0.55);
+  background: linear-gradient(180deg, rgba(30,20,8,0.82), rgba(30,20,8,0.55));
+  border-top: 2px solid rgba(212,160,23,0.7); border-bottom: 2px solid rgba(212,160,23,0.7);
+  padding: 6px 10px;
+}
+.bottomc { position: absolute; left: 50%; transform: translateX(-50%); bottom: 12px; width: 980px; text-align: center; }
+.decision {
+  display: inline-block; font-size: 15px; font-weight: bold; letter-spacing: 0.5px;
+  background: linear-gradient(160deg, rgba(46,32,16,0.92), rgba(20,14,8,0.94));
+  border: 2px solid #d4a017; border-radius: 8px; padding: 7px 14px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.65);
+}
+.inventory { margin-top: 8px; }
+.slot { display: inline-block; width: 34px; height: 34px; line-height: 34px; margin: 0 3px;
+  font-size: 17px; color: #e8c96a; background: rgba(30,20,8,0.9);
+  border: 2px solid #8a6a20; border-radius: 6px; }
+.slot.sel { border-color: #ffd76a; box-shadow: 0 0 10px rgba(255,200,60,0.6); }
+.inhand { margin-top: 7px; font-size: 13px; letter-spacing: 0.6px; color: #e8d5a0;
+  text-shadow: 0 1px 2px #000; }
+.companion { position: absolute; left: 16px; bottom: 46px; font-size: 14px; font-style: italic; color: #d8c090;
+  text-shadow: 0 1px 2px #000; }
+.worldlabel {
+  position: absolute; font-size: 14px; font-weight: bold; letter-spacing: 1px; color: #ffe9a8;
+  background: rgba(20,14,8,0.88); border: 2px solid #d4a017; border-radius: 7px; padding: 4px 10px;
+  text-shadow: 0 1px 2px #000; white-space: nowrap;
+}
+.lunge {
+  position: absolute; font-size: 22px; font-weight: bold; letter-spacing: 1px; color: #ff5a3c;
+  background: rgba(20,10,6,0.82); border: 2px solid #d21f2b; border-radius: 7px; padding: 3px 10px;
+  text-shadow: 0 2px 0 #3a0a00; white-space: nowrap;
+}
+.flash {
+  position: absolute; top: 46%; left: 50%; transform: translateX(-50%);
+  font-size: 20px; font-weight: bold; color: #ffe9a8; text-shadow: 0 2px 4px #000;
+  background: rgba(20,14,8,0.85); border: 2px solid #d4a017; border-radius: 8px; padding: 8px 16px;
+}
+/* The proof screen: one parchment sheet, big numbers, four recipe columns. */
+.ledger {
+  position: absolute; inset: 0; padding: 26px 40px;
+  background: linear-gradient(165deg, #241a0e, #120c06 70%);
+  color: #f2e3b3;
+}
+.ledgertitle { font-size: 34px; font-weight: bold; letter-spacing: 3px; color: #ffd76a; text-align: center; }
+.ledgersub { font-size: 15px; letter-spacing: 2px; color: #c9a86a; text-align: center; margin: 6px 0 18px; }
+.bigrow { display: flex; justify-content: space-between; margin-bottom: 18px; }
+.bigcell { text-align: center; flex: 1; border-left: 1px solid rgba(212,160,23,0.4); }
+.bigcell:first-child { border-left: none; }
+.bignum { font-size: 40px; font-weight: bold; color: #ffe9a8; line-height: 1; }
+.biglabel { font-size: 11px; letter-spacing: 1px; color: #c9a86a; margin-top: 4px; }
+.recipecols { display: flex; gap: 18px; }
+.recipecol { flex: 1; }
+.coltitle { font-size: 14px; font-weight: bold; letter-spacing: 2px; color: #ffd76a;
+  border-bottom: 2px solid #d4a017; padding-bottom: 4px; margin-bottom: 6px; }
+.recipe { font-size: 12.5px; color: #e0cd96; margin: 3px 0; }
+.totals { margin-top: 16px; font-size: 14px; letter-spacing: 1px; color: #ffe9a8; text-align: center; }
+.ringladder { margin-top: 8px; font-size: 14px; letter-spacing: 1px; color: #e8c96a; text-align: center; }
+.ledgerfoot { margin-top: 12px; font-size: 13px; color: #c9a86a; text-align: center; letter-spacing: 0.5px; }
